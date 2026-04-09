@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Clean White Background CSS Custom Properties */
+:root {
+  --glass-blur: 12px;
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced custom styles for the clean white background system */
+@layer base {
+  html {
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  body {
+    @apply font-sans text-slate-700;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: transparent; /* Let Layout component handle background */
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-semibold text-slate-900;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  
+  p {
+    @apply text-slate-600;
+    line-height: 1.6;
+  }
+  
+  a {
+    @apply text-emerald-600 hover:text-emerald-700 transition-colors;
+  }
+  
+  button {
+    @apply font-sans;
+  }
+  
+  /* Premium text styling for white background */
+  .text-emerald-600 {
+    color: #059669 !important;
+  }
+  
+  .text-emerald-700 {
+    color: #047857 !important;
+  }
+  
+  /* AI-tech accent styling */
+  .text-primary-500 {
+    color: #0ea5e9 !important;
+  }
+  
+  .text-accent-600 {
+    color: #059669 !important;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-header {
+    @apply text-center space-y-4 mb-16 relative;
+  }
+  
+  .section-header::before {
+    content: '';
+    @apply absolute -left-4 top-2 w-1 h-8 bg-emerald-200/60 rounded-full;
+  }
+  
+  .section-title {
+    @apply text-4xl lg:text-5xl font-bold text-slate-900;
+  }
+  
+  .section-subtitle {
+    @apply text-xl text-slate-600 max-w-3xl mx-auto;
+  }
+  
+  /* Premium Glassmorphism Cards for White Background */
+  .card {
+    @apply bg-white/95 backdrop-blur-[var(--glass-blur)] p-8 rounded-2xl shadow-glass hover:shadow-glass-hover transition-all duration-300 border border-[var(--glass-border)] hover:border-slate-200/70;
+  }
+  
+  .card-subtle {
+    @apply bg-slate-50/90 backdrop-blur-[var(--glass-blur)] p-8 rounded-2xl shadow-glass hover:shadow-glass-hover transition-all duration-300 border border-[var(--glass-border)] hover:border-slate-200/70;
+  }
+  
+  .card-glass {
+    @apply bg-white/90 backdrop-blur-xl p-8 rounded-2xl shadow-glass hover:shadow-glass-hover transition-all duration-300 border border-[var(--glass-border)] hover:border-white/80;
+  }
+  
+  /* Premium Buttons for White Background */
+  .btn-primary {
+    @apply bg-gradient-to-r from-emerald-600 to-emerald-700 text-white px-8 py-4 rounded-xl font-semibold shadow-glass hover:shadow-glass-hover transform hover:-translate-y-1 transition-all duration-300 border border-emerald-500/50;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-slate-300 text-slate-700 px-8 py-4 rounded-xl font-semibold hover:border-emerald-600 hover:text-emerald-600 transition-all duration-300 bg-white/90 backdrop-blur-[var(--glass-blur)] hover:shadow-glass;
+  }
+  
+  .btn-accent {
+    @apply bg-gradient-to-r from-primary-500 to-emerald-600 text-white px-8 py-4 rounded-xl font-semibold shadow-glass hover:shadow-glass-hover transform hover:-translate-y-1 transition-all duration-300 border border-primary-400/50;
+  }
+  
+  .divider {
+    @apply border-t border-slate-200/60 my-20;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-emerald-600 to-primary-500 bg-clip-text text-transparent;
+  }
+  
+  /* Clean Section Background System */
+  .section-primary {
+    @apply bg-white;
+  }
+  
+  .section-alternate {
+    @apply bg-slate-50/60;
+  }
+  
+  .section-green {
+    @apply bg-emerald-50/40;
+  }
+  
+  .section-emerald {
+    @apply bg-emerald-50/40;
+  }
+  
+  /* Clean Glass Effect for Key Components */
+  .premium-glass {
+    @apply bg-white/95 backdrop-blur-xl border border-[var(--glass-border)] rounded-2xl shadow-glass;
+  }
+  
+  /* Clean Panel Effect */
+  .ai-panel {
+    @apply bg-white/95 backdrop-blur-lg border border-[var(--glass-border)] rounded-xl shadow-glass;
+  }
+}
+
+@layer utilities {
+  /* Premium Glass Shadow System for White Background */
+  .shadow-glass {
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1), 0 2px 8px 0 rgba(0, 0, 0, 0.05);
+  }
+  
+  .shadow-glass-hover {
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.15), 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-glass-deep {
+    box-shadow: 0 20px 50px 0 rgba(0, 0, 0, 0.2), 0 8px 20px 0 rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Clean dividers for white background */
+  .divider-premium {
+    @apply border-t border-slate-200/50 my-16;
+  }
+  
+  .divider-subtle {
+    @apply border-t border-slate-200/40 my-12;
+  }
+  
+  /* Clean green accent indicators */
+  .accent-line {
+    @apply border-l-2 border-emerald-300/50 pl-4;
+  }
+  
+  .accent-dot {
+    @apply inline-block w-2 h-2 bg-emerald-300 rounded-full mr-2;
+  }
+  
+  /* Clean text contrast for white background */
+  .text-primary {
+    @apply text-slate-900;
+  }
+  
+  .text-secondary {
+    @apply text-slate-700;
+  }
+  
+  .text-tertiary {
+    @apply text-slate-600;
+  }
+  
+  /* Clean card layering system for white background */
+  .bg-card-white {
+    @apply bg-white/98 backdrop-blur-[var(--glass-blur)];
+  }
+  
+  .bg-card-slate {
+    @apply bg-slate-50/95 backdrop-blur-[var(--glass-blur)];
+  }
+  
+  .bg-card-glass {
+    @apply bg-white/90 backdrop-blur-lg border border-[var(--glass-border)];
+  }
+  
+  /* Gradient backgrounds for sections */
+  .bg-gradient-radial {
+    background-image: radial-gradient(circle at center, var(--tw-gradient-stops));
+  }
+  
+  /* Clean button styles for white background */
+  .btn-primary {
+    @apply bg-emerald-600 hover:bg-emerald-500 text-white shadow-glass hover:shadow-glass-hover;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-slate-300 text-slate-700 hover:border-emerald-600 hover:text-emerald-600 bg-white/90 backdrop-blur-[var(--glass-blur)];
+  }
+  
+  /* Clean glass effect utilities */
+  .glass-effect {
+    @apply bg-white/90 backdrop-blur-[var(--glass-blur)] border border-[var(--glass-border)] shadow-glass;
+  }
+  
+  .glass-effect-hover {
+    @apply hover:bg-white/95 hover:border-[var(--glass-border)] hover:shadow-glass-hover transition-all duration-300;
+  }
+}
